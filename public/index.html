@@ -1,0 +1,95 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نواچت</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--a:#2ea8ff;--bg:#070b1d;--p:#101733d9;--t:#eef2ff;--r:18px;--f:15px}
+[data-th=yellow]{--a:#ffd23f}[data-th=plain]{--a:#8fa0b8;--bg:#17212b;--p:#1f2c39ee}[data-th=ocean]{--a:#00e0d0;--bg:#02202e;--p:#063448d9}[data-th=emerald]{--a:#2dff9a;--bg:#03190f;--p:#0a2e1ed9}[data-th=violet]{--a:#d36bff;--bg:#16062a;--p:#27104ad9}
+*{box-sizing:border-box;margin:0}body{height:100dvh;background:var(--bg);color:var(--t);font:var(--f) Vazirmatn,Tahoma,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:var(--t);background:var(--p);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:10px;padding:8px 12px}button{cursor:pointer}:focus-visible{outline:2px solid var(--a)}[hidden]{display:none!important}
+.cube{position:fixed;top:30%;left:55%;width:200px;height:200px;transform-style:preserve-3d;animation:spin 24s linear infinite;pointer-events:none;z-index:-1}
+.cube i{position:absolute;inset:0;border:2px solid var(--a);box-shadow:0 0 30px var(--a),inset 0 0 30px var(--a);opacity:.35;transform:rotateY(calc(var(--n)*90deg)) translateZ(100px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(100px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(100px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(720deg)}}@media(prefers-reduced-motion:reduce){.cube,.rainbow{animation:none!important}}
+h1{font-size:54px;font-weight:900;text-align:center;color:#fff;text-shadow:0 1px var(--a),0 3px var(--a),0 5px #0008,0 0 30px var(--a)}
+#login{max-width:340px;margin:auto;padding:8vh 16px;display:grid;gap:10px;max-height:100%;overflow:auto}
+#app{display:grid;grid-template-columns:320px 1fr;height:100%;direction:ltr}#app>*{direction:rtl;min-height:0;min-width:0;display:flex;flex-direction:column;background:var(--p)}
+aside{border-right:1px solid #fff2}header,form{display:flex;gap:6px;padding:8px;align-items:center}header div{flex:1;min-width:0}small{opacity:.65;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list,#msgs{flex:1;overflow:auto}.row{display:flex;gap:10px;padding:9px;cursor:pointer;align-items:center}.row.on{background:color-mix(in srgb,var(--a) 25%,transparent)}.row>div{flex:1;min-width:0}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#000;font-weight:700;flex:none}.badge{background:var(--a);color:#000;border-radius:20px;padding:0 8px}
+#msgs{padding:10px;display:flex;flex-direction:column;gap:6px}.m{align-self:flex-end;max-width:80%;background:var(--p);padding:8px 12px;border-radius:var(--r);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none;border:1px solid #fff1}.m.me{align-self:flex-start;background:color-mix(in srgb,var(--a) 28%,var(--bg))}
+.sp{filter:blur(6px);cursor:pointer;background:repeating-radial-gradient(var(--t) 0 1px,transparent 0 4px)}.sp.show{filter:none;background:none}a{color:var(--a)}
+.rainbow{background:linear-gradient(90deg,#f66,#fd6,#6f9,#6cf,#d6f,#f66) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 3s linear infinite}@keyframes flow{to{background-position:200%}}
+.st{display:block;padding:14px 20px;border-radius:8px;color:#000;font-weight:900;background:linear-gradient(135deg,hsl(var(--h) 90% 65%),hsl(calc(var(--h) + 60) 90% 70%))}
+.pop{position:fixed;z-index:5;background:var(--bg);border:1px solid var(--a);border-radius:12px;padding:6px;display:grid;gap:4px;max-height:70vh;overflow:auto;box-shadow:0 0 24px #000a}
+#stick{grid-template-columns:1fr 1fr;bottom:60px;left:8px;right:8px;max-width:420px}#in{flex:1;min-width:0}#ad,#bar{padding:6px 12px;background:#0004;text-align:center}#toast{bottom:80px;right:16px;left:16px;text-align:center}audio{max-width:220px;display:block}
+.back{display:none}@media(max-width:700px){#app{grid-template-columns:100%}main,#app.open aside{display:none!important}#app.open main{display:flex!important}.back{display:block}}
+</style></head><body>
+<div class="cube"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i></i><i></i></div>
+<section id="login" hidden><h1>نواچت</h1>
+<input id="tg" inputmode="numeric" placeholder="آیدی عددی تلگرام"><input id="code" inputmode="numeric" placeholder="کد ۱۰ رقمی ربات (/start)"><button data-k="code">ورود عادی</button>
+<button data-k="guest">ورود مهمان (۱ ساعته)</button>
+<input id="un" placeholder="نام کاربری پرو"><input id="pw" type="password" placeholder="رمز عبور"><button data-k="pro">ورود پرو</button>
+<div id="own" hidden style="display:grid;gap:8px"><input id="phone" dir="ltr" placeholder="شماره مالک"><button data-k="owner">ورود مالک (با کد ربات در کادر بالا)</button></div></section>
+<div id="app" hidden><aside><header><button id="set" aria-label="تنظیمات">⚙</button><div><input id="find" placeholder="جست‌وجو" style="width:100%"></div><button id="new" aria-label="چت جدید">✚</button></header><div id="ad" hidden>تبلیغ: با نواچت پرو، بدون تبلیغ گفتگو کنید</div><div id="list"></div></aside>
+<main><header><button class="back" aria-label="بازگشت">➜</button><div><b id="title">یک گفتگو را انتخاب کنید</b><small id="sub"></small></div><button id="link" hidden>🔗 لینک</button></header><div id="msgs"></div><div id="bar" hidden></div>
+<form hidden><button type="button" id="sb" aria-label="استیکر">☺</button><input id="in" placeholder="پیام…" autocomplete="off"><button type="button" id="mic" aria-label="ضبط صدا">🎙</button><button aria-label="ارسال">➤</button></form></main></div>
+<div id="toast" class="pop" hidden></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $=s=>document.querySelector(s),el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c.filter(x=>x!=null));return e};
+const store={get:k=>localStorage.getItem('nova_'+k),set:(k,v)=>localStorage.setItem('nova_'+k,v)};
+const STICKERS='سلام رفیق|چه خبرا؟|دمت گرم|قربونت|ایول بابا|جدی میگی؟|بیخیال|حله داداش|نوکرم|عشقی|خسته نباشی|کجایی تو؟|الان میام|یه لحظه|خوابم میاد|گشنمه|چاکریم|بزن بریم|عجب!|ترکوندی|فدات شم|شب بخیر|صبح بخیر|مخلصیم|ای بابا|دلم تنگ شده|تولدت مبارک|باشه بابا|خدافظ|یلدات مبارک'.split('|');
+let sock,me,chats=[],cur,reply,pop,msgs=[],rec,last=0;
+const pro=()=>me.role==='pro'||me.role==='owner';
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,3500)}
+const api=(ev,d={})=>new Promise(r=>sock.emit(ev,d,x=>{if(x.error)toast(x.error);r(x)}));
+function menu(x,y,items,id){pop?.remove();pop=el('div',{className:'pop',id:id||''},...items.map(([t,f,h])=>{const b=el('button',{type:'button',textContent:t,onclick:e=>{e.stopPropagation();pop.remove();f()}});if(h!=null){b.className='st';b.style.setProperty('--h',h)}return b}));document.body.append(pop);if(!id){pop.style.left=Math.max(4,Math.min(x,innerWidth-pop.offsetWidth-4))+'px';pop.style.top=Math.max(4,Math.min(y,innerHeight-pop.offsetHeight-4))+'px'}}
+addEventListener('pointerdown',e=>{if(pop&&!pop.contains(e.target))pop.remove()});
+function look(){const d=document.documentElement;let th=store.get('th')||'blue';if(me&&!pro()&&!['blue','yellow','plain'].includes(th))th='blue';d.dataset.th=th;d.style.setProperty('--f',(store.get('f')||15)+'px');d.style.setProperty('--r',store.get('sharp')==='1'?'4px':'18px')}
+function logout(){localStorage.removeItem('nova_token');location.reload()}
+async function start(){
+ look();const token=store.get('token');
+ if(!token){$('#login').hidden=false;$('#own').hidden=!(await(await fetch('/api/meta')).json()).ownerSetup;return}
+ sock=io({auth:{token}});
+ sock.on('connect_error',e=>{if(e.message==='expired')logout()});sock.on('expired',logout);
+ sock.on('connect',async()=>{await refresh({});const j=location.hash.match(/^#join=(\w+)/);if(j){history.replaceState(0,'','/');join(j[1])}});
+ sock.on('refresh',refresh);
+ sock.on('typing',d=>{if(d.chat===cur){$('#sub').textContent=d.name+' typing...';setTimeout(head,1500)}});
+}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{const k=b.dataset.k;const r=await fetch('/api/auth/'+k,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tg:$('#tg').value.trim(),code:$('#code').value.trim(),username:$('#un').value.trim(),password:$('#pw').value,phone:$('#phone').value.trim()})});const d=await r.json();if(d.error)return toast(d.error);store.set('token',d.token);$('#login').hidden=true;start()});
+async function refresh(d){const x=await api('init');if(x.error)return;me=x.me;chats=x.chats;$('#app').hidden=false;$('#ad').hidden=pro();look();list();head();if(cur&&(!d.chat||d.chat===cur))load()}
+function list(){const f=$('#find').value;$('#list').replaceChildren(...chats.filter(c=>c.name.includes(f)).map(c=>{const l=c.last;return el('div',{className:'row'+(c.id===cur?' on':''),tabIndex:0,onclick:()=>open(c.id),onkeydown:e=>e.key==='Enter'&&open(c.id)},el('span',{className:'av',textContent:{saved:'🔖',channel:'📢',group:'👥'}[c.type]||c.name[0]}),el('div',{},el('b',{textContent:c.name}),el('small',{textContent:!l?'':l.type==='voice'?'پیام صوتی':l.type==='sticker'?'استیکر':l.body.replace(/\][^\[\]]+\[/g,'░░░')})),c.unread?el('span',{className:'badge',textContent:c.unread}):null)}))}
+const chat=()=>chats.find(c=>c.id===cur);
+function head(){const c=chat();if(!c)return;$('#title').textContent=c.name;$('#sub').textContent=c.status||{saved:'یادداشت‌های شخصی',group:'گروه',channel:'کانال'}[c.type]||'';$('#link').hidden=!c.invite;$('form').hidden=c.type==='channel'&&!c.mine}
+function open(id){cur=id;reply=null;last=0;$('#bar').hidden=true;$('#in').value='';$('#app').classList.add('open');$('#msgs').replaceChildren();list();head();load()}
+async function load(){const id=cur,x=await api('history',{chat:id});if(x.error||id!==cur)return;msgs=x.msgs;const box=$('#msgs'),end=!last||box.scrollHeight-box.scrollTop-box.clientHeight<80,top=box.scrollTop;const c=chat(),have=new Map([...box.children].map(n=>[n.dataset.k,n])),nodes=msgs.map(m=>{const k=JSON.stringify([m.id,m.reacts,m.name,m.uid===me.id&&m.id<=c.seen,msgs.some(x=>x.id===m.reply)]);let n=have.get(k);if(!n){n=bubble(m);n.dataset.k=k}return n}),keep=new Set(nodes);[...box.children].forEach(n=>keep.has(n)||n.remove());nodes.forEach((n,i)=>{if(box.children[i]!==n)box.insertBefore(n,box.children[i]||null)});const n=msgs.at(-1)?.id||-1;box.scrollTop=end||(n>last&&msgs.at(-1).uid===me.id)?box.scrollHeight:top;last=n;if(!document.hidden)api('read',{chat:id})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur)load()});
+async function join(code){const x=await api('join',{invite:code});if(x.id){await refresh({});open(x.id)}}
+function rich(text){return text.split(/(\][^\[\]]+\[|https?:\/\/\S+)/).map(p=>{if(/^\][^\[\]]+\[$/.test(p))return el('span',{className:'sp',textContent:p.slice(1,-1),onclick:e=>e.target.classList.toggle('show')});if(/^https?:/.test(p))return el('a',{href:p,textContent:p,target:'_blank',rel:'noopener noreferrer',onclick:e=>{const j=p.startsWith(location.origin+'/')&&p.match(/#join=(\w+)/);if(j){e.preventDefault();join(j[1])}}});return p})}
+function bubble(m){
+ const c=chat(),mine=m.uid===me.id,r=msgs.find(x=>x.id===m.reply);
+ const body=m.type==='voice'?el('audio',{controls:true,src:m.body}):m.type==='sticker'?el('span',{className:'st',textContent:STICKERS[m.body]}):el('span',{className:m.color?'rainbow':''},...rich(m.body));
+ if(m.type==='sticker')body.style.setProperty('--h',m.body*47);
+ const e=el('div',{className:'m'+(mine?' me':'')},el('small',{textContent:(m.fwd?'فوروارد از '+m.fwd+' | ':'')+m.name}),r?el('small',{textContent:'↩ '+(r.type==='text'?r.body.replace(/\][^\[\]]+\[/g,'░░░'):'رسانه')}):null,body,el('small',{textContent:Object.entries(m.reacts).map(([k,v])=>k+v.length).join(' ')+' '+new Date(m.ts).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})+(mine?(m.id<=c.seen?' ✓✓':' ✓'):'')}));
+ const act=(x,y)=>menu(x,y,[...['👍','❤️','😂','💎','🔥','👑'].map(k=>[k,()=>api('react',{id:m.id,emoji:k})]),['پاسخ',()=>{reply=m.id;$('#bar').textContent='پاسخ به '+m.name+' (برای لغو بزنید)';$('#bar').hidden=false}],['فوروارد',()=>setTimeout(()=>menu(x,y,chats.map(t=>[t.name,async()=>{const z=await api('send',{chat:t.id,forward:m.id});if(!z.error)open(t.id)}])))],['کپی',()=>navigator.clipboard.writeText(m.type==='text'?m.body:'').then(()=>toast('کپی شد'))],['حذف',()=>api('delete',{id:m.id})]]);
+ let t;e.oncontextmenu=v=>{v.preventDefault();clearTimeout(t);act(v.clientX,v.clientY)};e.ontouchstart=v=>{const p=v.touches[0];t=setTimeout(act,550,p.clientX,p.clientY)};e.ontouchend=e.ontouchmove=()=>clearTimeout(t);return e}
+async function send(o){const x=await api('send',{chat:cur,reply,color:store.get('color')==='1',...o});if(!x.error){reply=null;$('#bar').hidden=true}return x}
+$('form').onsubmit=async e=>{e.preventDefault();const v=$('#in').value;if(!v.trim())return;$('#in').value='';if((await send({body:v})).error)$('#in').value=v};
+let typed=0;$('#in').oninput=()=>{if(Date.now()-typed>1000){typed=Date.now();api('typing',{chat:cur})}};
+$('#bar').onclick=()=>{reply=null;$('#bar').hidden=true};
+$('.back').onclick=()=>{cur=null;$('#app').classList.remove('open');list()};
+$('#find').oninput=list;
+$('#link').onclick=()=>{const u=location.origin+'/#join='+chat().invite;navigator.clipboard.writeText(u).then(()=>toast('لینک کپی شد'),()=>prompt('لینک دعوت',u))};
+$('#sb').onclick=()=>pro()?menu(0,0,STICKERS.map((s,i)=>[s,()=>send({type:'sticker',body:String(i)}),i*47%360]),'stick'):toast('استیکرها مخصوص پرو هستند؛ برای خرید به مالک مراجعه کنید');
+$('#mic').onclick=async()=>{if(rec)return rec.stop();try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[],to=cur;rec=new MediaRecorder(s);rec.ondataavailable=e=>parts.push(e.data);rec.onstop=()=>{clearTimeout(stop);s.getTracks().forEach(t=>t.stop());const f=new FileReader();f.onload=()=>api('send',{chat:to,type:'voice',body:f.result});f.readAsDataURL(new Blob(parts,{type:rec.mimeType}));rec=null;$('#mic').textContent='🎙'};rec.start();const stop=setTimeout(()=>rec?.stop(),60000);$('#mic').textContent='⏹'}catch{toast('دسترسی به میکروفون ممکن نشد')}};
+$('#new').onclick=e=>{const make=async type=>{const name=prompt('نام');if(!name)return;const x=await api('create',{type,name});if(x.id){await refresh({});open(x.id)}};const pv=async to=>{if(!to)return;const x=await api('pv',{to});if(x.id){await refresh({});open(x.id)}};menu(e.clientX,e.clientY,[['گروه جدید',()=>make('group')],['کانال جدید',()=>make('channel')],['پیام خصوصی',()=>pv(prompt('آیدی عددی، نام کاربری پرو یا نام مهمان'))],['پیام به مالک',()=>pv('owner')],['ورود با لینک',()=>{const v=prompt('لینک یا کد دعوت');if(v)join(v.split('=').pop().trim())}]])};
+$('#set').onclick=e=>{
+ const themes=[['blue','آبی'],['yellow','زرد'],['plain','ساده'],...(pro()?[['ocean','اقیانوسی'],['emerald','زمردی'],['violet','بنفش نئون']]:[])];
+ const sel=el('select',{},...themes.map(([value,textContent])=>el('option',{value,textContent})));sel.value=document.documentElement.dataset.th;sel.onchange=()=>{store.set('th',sel.value);look()};
+ const size=el('input',{type:'range',min:13,max:20,value:store.get('f')||15,oninput:v=>{store.set('f',v.target.value);look()}});
+ const box=(text,on,fn,off)=>{const i=el('input',{type:'checkbox',checked:on,disabled:off,onchange:()=>fn(i.checked)});return el('label',{},i,' '+text)};
+ const name=el('input',{value:me.name,placeholder:'نام'}),phone=el('input',{value:me.phone||'',placeholder:'شماره (اختیاری)'});let hp=!!me.hide_phone,ho=!!me.hide_online;
+ pop?.remove();pop=el('div',{className:'pop'},sel,size,box('گوشه‌های تیز',store.get('sharp')==='1',v=>{store.set('sharp',+v);look()}),box('متن رنگی متحرک (پرو)',store.get('color')==='1',v=>store.set('color',+v),!pro()),name,phone,box('مخفی کردن شماره',hp,v=>hp=v),box('مخفی کردن آنلاین بودن',ho,v=>ho=v),
+ el('button',{textContent:'ذخیره',onclick:async()=>{await api('settings',{name:name.value,phone:phone.value,hide_phone:hp,hide_online:ho});pop.remove()}}),
+ !pro()&&me.tg?el('button',{textContent:'خرید پرو',onclick:async()=>{const m=prompt('چند ماه؟ ۱، ۲، ۳ یا 0 برای نامحدود','1');if(m==null)return;const n=+m.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));if(!(await api('buy',{months:n})).error)toast('درخواست برای مالک ارسال شد')}}):null,
+ el('button',{textContent:'خروج',onclick:logout}));pop.style.cssText='top:56px;right:8px;left:8px;max-width:340px';document.body.append(pop)};
+start();
+</script></body></html>

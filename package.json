@@ -1,0 +1,2 @@
+{"name":"nova-chat","version":"1.0.0","main":"server.js","scripts":{"start":"node server.js","test":"node test.js"},"engines":{"node":"22.x"},
+"dependencies":{"better-sqlite3":"^12","express":"^4","socket.io":"^4"},"devDependencies":{"socket.io-client":"^4"}}
